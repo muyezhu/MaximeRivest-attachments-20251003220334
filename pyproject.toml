@@ -104,6 +104,11 @@ extended = [
     "pytesseract>=0.3.10",   # OCR support
 ]
 
+# Vector graphics support
+svg = [
+    "cairosvg>=2.7.0",
+]
+
 # Browser automation for web content
 browser = [
     "playwright>=1.43.0",

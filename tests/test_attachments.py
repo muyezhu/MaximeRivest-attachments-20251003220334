@@ -258,6 +258,27 @@ class TestAttachmentsImageLoading:
         print(f"Text content matches: {text_via_str == text_via_property}")
         print(f"First attachment path: {first_attachment.path}")
 
+class TestAttachmentsIpynbLoading:
+    """Test the Attachments class with .ipynb files."""
+
+    def test_attachments_ipynb_file(self):
+        """Test loading a .ipynb file using Attachments."""
+        ipynb_path = get_sample_path("sample.ipynb")
+        ctx = Attachments(ipynb_path)
+
+        assert len(ctx) == 1
+        assert len(ctx.text) > 0, "Should have extracted text content"
+
+        assert "# Sample Notebook" in ctx.text
+        assert "print(\"Hello, World!\")" in ctx.text
+
+        metadata = ctx.metadata
+        assert metadata['file_count'] == 1
+        assert metadata['files'][0]['path'] == ipynb_path
+        
+        print(f"Successfully loaded .ipynb file")
+        print(f"Text content length: {len(ctx.text)} characters")
+
 
 if __name__ == "__main__":
     # %% [markdown]
